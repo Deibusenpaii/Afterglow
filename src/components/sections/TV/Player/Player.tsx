@@ -10,7 +10,7 @@ import { Episode, TvShowDetails } from "tmdb-ts";
 import useBreakpoints from "@/hooks/useBreakpoints";
 import { ADS_WARNING_STORAGE_KEY, SpacingClasses } from "@/utils/constants";
 import { usePlayerEvents } from "@/hooks/usePlayerEvents";
-const AdsWarning = dynamic(() => import("@/components/ui/overlay/AdsWarning"));
+import NoStream from "@/components/ui/notice/NoStream";
 const TvShowPlayerHeader = dynamic(() => import("./Header"));
 const TvShowPlayerSourceSelection = dynamic(() => import("./SourceSelection"));
 const TvShowPlayerEpisodeSelection = dynamic(() => import("./EpisodeSelection"));
@@ -62,7 +62,6 @@ const TvShowPlayer: React.FC<TvShowPlayerProps> = ({
 
   return (
     <>
-      <AdsWarning />
 
       <div className={cn("relative", SpacingClasses.reset)}>
         <TvShowPlayerHeader
@@ -76,14 +75,15 @@ const TvShowPlayer: React.FC<TvShowPlayerProps> = ({
         />
 
         <Card shadow="md" radius="none" className="relative h-screen">
-          <Skeleton className="absolute h-full w-full" />
-          {seen && (
+          {PLAYER ? (
             <iframe
               allowFullScreen
               key={PLAYER.title}
               src={PLAYER.source}
               className={cn("z-10 h-full", { "pointer-events-none": idle && !mobile })}
             />
+          ) : (
+            <NoStream href={`/tv/${id}`} />
           )}
         </Card>
       </div>

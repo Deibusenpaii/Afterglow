@@ -1,13 +1,5 @@
-import { Poppins as FontPoppins, Saira as FontSaira } from "next/font/google";
+import { Figtree, Bricolage_Grotesque } from "next/font/google";
 
-export const Poppins = FontPoppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
+export const Poppins = Figtree({ subsets: ["latin"], variable: "--font-poppins" });
 
-export const Saira = FontSaira({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-saira",
-});
+export const Saira = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-saira" });

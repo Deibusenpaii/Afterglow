@@ -96,7 +96,7 @@ export const timeAgo = (date: Date | string): string => {
  *
  * @example
  * getImageUrl('somepath.jpg', 'backdrop', true)
- * // returns 'http://image.tmdb.org/t/p/original/somepath.jpg'
+ * // returns 'https://image.tmdb.org/t/p/original/somepath.jpg'
  *
  * @example
  * getImageUrl(undefined, 'poster')

@@ -14,8 +14,8 @@ import {
 import { TbFolder, TbFolderFilled } from "react-icons/tb";
 
 export const siteConfig: SiteConfigType = {
-  name: "Cinextma",
-  description: "Your only choice for a free movies and tv shows streaming website.",
+  name: "Afterglow",
+  description: "Discover movies and TV shows.",
   favicon: "/favicon.ico",
   navItems: [
     {
@@ -37,7 +37,7 @@ export const siteConfig: SiteConfigType = {
       activeIcon: <BiSolidSearchAlt2 className="size-full" />,
     },
     {
-      label: "Library",
+      label: "My List",
       href: "/library",
       icon: <TbFolder className="size-full" />,
       activeIcon: <TbFolderFilled className="size-full" />,
